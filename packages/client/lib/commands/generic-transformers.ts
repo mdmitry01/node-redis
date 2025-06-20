@@ -213,16 +213,14 @@ export function evalFirstKeyIndex(options?: EvalOptions): string | undefined {
 
 export function pushEvalArguments(args: Array<string>, options?: EvalOptions): Array<string> {
   if (options?.keys) {
-    args.push(
-      options.keys.length.toString(),
-      ...options.keys
-    );
+    args.push(options.keys.length.toString());
+    options.keys.forEach(key => args.push(key));
   } else {
     args.push('0');
   }
 
   if (options?.arguments) {
-    args.push(...options.arguments);
+    options.arguments.forEach(arg => args.push(arg));
   }
 
   return args;
